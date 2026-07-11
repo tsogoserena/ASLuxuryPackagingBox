@@ -1,44 +1,34 @@
 
-// import { BrowserRouter, Routes, Route, Navigate,  } from "react-router-dom";
-// import Portfolio from "./pages/Home"
-
-// const App = () => {
-  
-//   return (
-//   //  <AuthProvider>
-//        <BrowserRouter>
-//       <Routes>
-//         <Route path="/" element={<Navigate replace={true} to="/home"/>}/>
-//         <Route path="home" element={<Portfolio />} />
-//     </Routes>
-      
-//     </BrowserRouter>
-  
-//   );
-// };
-
-// export default App;
-
-
-
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Kollectiv from './pages/Home';
+import AsLuxuryPackagingSite from './pages/Home';
 
-function App() {
+
+
+
+const NotFoundPage = () => <div className="p-20 text-center text-xl text-amber-500">404 - Page introuvable</div>;
+
+const AppContent: React.FC = () => {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Kollectiv />} />
-        <Route path="/discover" element={<div>Page Découvrir</div>} />
-        <Route path="/categories" element={<div>Page Catégories</div>} />
-        <Route path="/creators" element={<div>Page Créateurs</div>} />
-        <Route path="/approach" element={<div>Notre Approche</div>} />
-        <Route path="/feed" element={<div>Feed</div>} />
-        <Route path="/become-creator" element={<div>Devenir Créateur</div>} />
-        <Route path="/login" element={<div>Connexion</div>} />
-      </Routes>
-    </Router>
+    <div className="min-h-screen flex flex-col bg-zinc-950 dark:bg-zinc-950 light:bg-zinc-50 transition-colors duration-300">
+      
+      
+      <main className="flex-grow">
+        <Routes>
+          <Route path="/" element={<AsLuxuryPackagingSite />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+    </div>
+  );
+};
+
+export default function App() {
+  return (
+    // <ThemeProvider>
+      <Router>
+        <AppContent />
+      </Router>
+    // </ThemeProvider>
   );
 }
-
-export default App;
